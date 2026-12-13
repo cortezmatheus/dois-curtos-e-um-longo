@@ -1,0 +1,31 @@
+# Local builds and render checkpoints
+/outputs/
+/downloads/
+*.blend
+*.blend[0-9]*
+*.blend@
+/work/**/*.wav
+/work/**/*.png
+/work/**/*.jpg
+/work/**/*.mp4
+/work/**/*.exr
+*.log
+*.err
+*.partial
+*.mbtree
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Local editors
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.env
+.env.*
