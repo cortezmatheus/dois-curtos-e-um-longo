@@ -1,0 +1,14 @@
+shot,title,start_frame_zero_based,frame_count,render_seconds,mean_seconds_per_frame
+01,The patrol,0,96,7415.12,77.241
+02,Loose contact,96,90,7609.13,84.546
+02b,Listening,186,54,2812.63,52.086
+03,The blue echo,240,84,3597.34,42.825
+04,Hide and seek,324,60,1990.73,33.179
+05,First contact,384,96,6133.11,63.887
+06,Up above,480,60,3851.25,64.188
+07,A thread of light,540,36,1624.62,45.128
+08,The last charge,576,36,3669.70,101.936
+09,The choice,612,84,5678.53,67.602
+10,In the dark,696,96,3254.55,33.902
+11,The reply,792,120,5220.36,43.503
+12,A new beacon,912,96,3069.46,31.974

@@ -30,16 +30,19 @@ def fetch(folder, name, expected):
     if path.exists():
         with path.open("rb") as file:
             if hashlib.file_digest(file, "sha256").hexdigest() != expected:
-                raise FileExistsError(f"Preserving modified file {path}. Use --output for a new folder.")
+                raise FileExistsError(
+                    f"Preserving modified file {path}. Use --output for a new folder."
+                )
         print("Verified", name)
         return
     print("Downloading", name, flush=True)
     tmp = None
     try:
         digest = hashlib.sha256()
-        with urlopen(BASE + name, timeout=120) as response, NamedTemporaryFile(
-            dir=folder, suffix=".partial", delete=False
-        ) as out:
+        with (
+            urlopen(BASE + name, timeout=120) as response,
+            NamedTemporaryFile(dir=folder, suffix=".partial", delete=False) as out,
+        ):
             tmp = Path(out.name)
             while chunk := response.read(1024 * 1024):
                 digest.update(chunk)
@@ -60,8 +63,12 @@ def main():
     scenes = {n.split("-")[0]: n for n in assets if n.endswith(".blend")}
     choices = dict(scenes)
     choices.update(
-        film="two-short-one-long-1080p.mp4", edit="edit.zip", music="soundtrack.wav",
-        frames="frames.zip", storyboard="storyboard.zip", credits="CREDITS.txt"
+        film="two-short-one-long-1080p.mp4",
+        edit="edit.zip",
+        music="soundtrack.wav",
+        frames="frames.zip",
+        storyboard="storyboard.zip",
+        credits="CREDITS.txt",
     )
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("items", nargs="*", metavar="ID", help=", ".join(choices))

@@ -1,0 +1,169 @@
+/* The amber pulse comes from Bento, the blue reflection from Lume. */
+:root {
+  color-scheme: dark;
+  --paper: #f8f5e9;
+  --dim: #a3b6bf;
+  --line: #28404a;
+  --blue: #96d8ee;
+  --amber: #ffc383;
+  --ink: #05131b;
+  --split: 40%;
+  --serif: Georgia, 'Times New Roman', serif;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+}
+* { box-sizing: border-box }
+[hidden], .symbols { display: none !important }
+body {
+  margin: auto;
+  background: radial-gradient(ellipse at top right, #0c2935, transparent 66vw), var(--ink);
+  color: var(--paper);
+  font: 16px/1.45 'Segoe UI', Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  width: min(90%, 1220px, max(980px, 142svh));
+}
+a, button { color: inherit; text-decoration: none; cursor: pointer; font: inherit }
+button { border: 0; padding: 0; background: none }
+a:hover, button:hover { color: var(--amber) }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px }
+h1,h2,p { margin: 0 }
+h1,h2 { font-family: var(--serif); font-weight: 400; text-wrap: balance }
+header, nav, .brand, .byline, .gold, .watch, .section-header, .controls,
+.actions, .button, .source, .labels, .downloads a, footer, footer div, .code {
+  display: flex; align-items: center;
+}
+header, footer, .byline, .section-header, .labels { justify-content: space-between }
+header { height: clamp(72px, 9svh, 96px) }
+.brand { gap: 14px; font: 20px/1.1 var(--serif); letter-spacing: -.04em }
+.brand svg, .small-signal { width: 42px; height: 10px; fill: var(--amber); filter: drop-shadow(0 0 7px #ff970455) }
+nav { gap: clamp(16px, 2.4vw, 34px); font-size: 14px; font-weight: 500 }
+#lang { padding: 6px 9px; border: 1px solid #43616c; border-radius: 5px; font: 12px var(--mono) }
+#lang:hover { border-color: var(--amber) }
+.icon { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0 }
+.code { gap: 4px }
+.code .icon { width: 15px }
+.screen { isolation: isolate; aspect-ratio: 16/9; position: relative; overflow: hidden; background: #010811; border-radius: 5px }
+video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000 }
+video::cue { color: white; background: #07111abc; font-size: 85% }
+#poster {
+  display: flex; align-items: flex-end; justify-content: space-between; position: absolute;
+  inset: 0; padding: 0 4.1% 4%; cursor: pointer;
+  background: linear-gradient(0deg, #020c14ed, #020d15a6 17%, transparent 42%);
+}
+.eyebrow, .meta, .labels, .downloads small, .duration {
+  font: 12px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .095em;
+  font-variant-numeric: tabular-nums;
+}
+.eyebrow { color: var(--amber); letter-spacing: .125em }
+#poster .eyebrow { font-size: clamp(10px, 1.04vw, 13px); margin-bottom: 12px }
+h1 { font-size: clamp(32px, 5.35vw, 78px); line-height: .99; letter-spacing: -.054em }
+h1 em { font-weight: normal; color: #ffdcaa }
+.watch {
+  background: var(--amber); color: var(--ink); padding: 17px 24px; border-radius: 40px;
+  gap: 11px; font-size: 16px; font-weight: 650; white-space: nowrap;
+  transition: background-color .16s, transform .16s;
+}
+#poster:hover .watch, .watch:focus-visible { background: #ffdaab; color: var(--ink); transform: translateY(-2px) }
+.duration { font-size: 13px; font-weight: 400; letter-spacing: .01em; color: #543921 }
+.byline { margin: 17px 0 34px; color: var(--dim); font-size: 14px; gap: 12px }
+.byline a:not(.gold) { color: var(--paper) }
+.muted, .sep { color: #607b88; padding: 0 4px }
+.gold, .source { gap: 7px; font-weight: 500; font-size: 14px }
+.gold { color: var(--amber); width: fit-content }
+.gold:hover { color: var(--paper) }
+#shots { padding-top: 22px; border-top: 1px solid var(--line); scroll-margin-top: 18px }
+.section-header { margin-bottom: 14px }
+.controls { gap: 8px; font: 14px var(--mono); font-variant-numeric: tabular-nums }
+.controls button { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 50%; color: var(--paper) }
+.controls button:hover { background: #123340; color: var(--amber) }
+.controls output { color: var(--blue); letter-spacing: .03em }
+.rail {
+  display: grid; grid-auto-flow: column; gap: 9px; grid-auto-columns: calc((100% - 108px) / 13);
+  overflow-x: auto; scrollbar-color: #3e5a65 transparent; scrollbar-width: thin;
+  overscroll-behavior-x: contain; padding: 2px 0 10px;
+}
+.rail button { text-align: left; color: var(--dim); font: 12px var(--mono); opacity: .75; overflow: hidden }
+.rail button:focus-visible { outline-offset: -2px }
+.rail button[aria-pressed="true"], .rail button:hover { color: var(--amber); opacity: 1 }
+.rail button img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; margin-bottom: 8px; border-radius: 2px }
+.rail button[aria-pressed="true"] img { outline: 2px solid var(--amber); outline-offset: -2px }
+article, #files { display: grid; grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr); gap: 7%; align-items: center; padding-block: clamp(36px, 5.5vw, 76px) }
+h2 { font-size: clamp(31px,4.2vw,58px); letter-spacing: -.046em; line-height: 1.07; margin-bottom: 18px }
+p { color: #c5d4d9; font-size: clamp(16px, 1.45vw, 19px); max-width: 42ch; line-height: 1.57; text-wrap: pretty }
+.meta, .labels, .downloads small { color: var(--dim); letter-spacing: .035em; font-size: 12px }
+.meta { margin-top: 22px; color: var(--blue) }
+.actions { flex-wrap: wrap; gap: 25px; margin-top: 27px }
+.button { gap: 10px; font-size: 14px; color: var(--amber); border-radius: 24px; border: 1px solid #977c5d; padding: 11px 19px }
+.button:hover { border-color: var(--amber); background: #ffbd770e }
+#split { position: relative; aspect-ratio: 16/9; overflow: hidden; border-radius: 4px; isolation: isolate }
+#split img, #ratio { position: absolute; width: 100%; height: 100%; object-fit: cover; margin: 0; inset: 0 }
+#board { clip-path: inset(0 calc(100% - var(--split)) 0 0) }
+#line { position: absolute; width: 2px; background: var(--paper); inset-block: 0; left: var(--split); transform: translateX(-50%); display: grid; place-items: center }
+#line span { position: absolute; display: grid; place-items: center; border-radius: 50%; font: 18px/1 var(--mono); background: var(--paper); color: var(--ink); height: 36px; width: 36px }
+#ratio { cursor: ew-resize; opacity: 0; touch-action: pan-y }
+#split:focus-within { outline: 3px solid var(--blue); outline-offset: 4px }
+.labels { margin-top: 11px; font-size: 11px }
+.labels span:nth-child(2) { text-transform: none; letter-spacing: .01em; font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px }
+#files { border-top: 1px solid var(--line) }
+.small-signal { margin-bottom: 20px }
+#files .gold { margin-top: 20px }
+.downloads a { padding: 17px 0; gap: 18px; border-bottom: 1px solid var(--line) }
+.downloads small { margin-left: auto; white-space: nowrap }
+.downloads svg { color: var(--amber) }
+footer { border-top: 1px solid var(--line); font-size: 13px; color: var(--dim); padding: 28px 0 36px }
+footer div { gap: 20px }
+@media(max-width: 1020px) {
+  .rail { grid-auto-columns: calc((100% - 63px)/8) }
+  .watch { font-size: 14px; padding: 14px 17px }
+  .actions { gap: 17px }
+  article, #files { gap: 5% }
+  .button { padding: 10px 14px }
+}
+@media(max-width: 760px) {
+  body { width: 92% }
+  .brand span { font-size: 17px }
+  .brand { gap: 9px }
+  .brand svg { width: 34px }
+  nav { gap: 15px; font-size: 13px }
+  nav a:not(.code) { display: none }
+  #poster { padding: 0 4% 4.3% }
+  #poster .eyebrow { display: none }
+  h1 { font-size: 5.1vw }
+  .duration { display: none }
+  .watch { gap: 7px; padding: 12px 18px }
+  .watch svg { width: 12px; height: 16px }
+  .byline { margin: 15px 0 23px; font-size: 13px; align-items: flex-start }
+  .byline .muted { display: none }
+  .byline [data-key=with] { display: block }
+  .gold { font-size: 13px }
+  .rail { grid-auto-columns: calc((100% - 45px)/6) }
+  article, #files { grid-template-columns: minmax(0, 1fr); gap: 31px }
+  p { max-width: 53ch }
+  .actions { margin-top: 20px }
+  .meta { margin-top: 17px }
+  h2 { font-size: 36px; margin-bottom: 12px }
+  #files { padding-block: 35px }
+  footer { gap: 10px; flex-direction: column; align-items: flex-start; padding: 23px 0 33px }
+}
+@media(max-width: 520px) {
+  header { height: 62px }
+  .brand span { font-size: 15px }
+  .brand svg { width: 29px }
+  .screen { border-radius: 0; margin-inline: -4.34% }
+  .screen h1 { font-size: min(6.35vw,32px); max-width: 65vw }
+  .watch { padding: 11px 15px; font-size: 13px }
+  #poster { background: linear-gradient(0deg,#010b13de, transparent 40%) }
+  .byline { font-size: 12px }
+  .byline .gold { font-size: 12px; white-space: nowrap; gap: 4px }
+  .byline svg { width: 15px }
+  .rail { grid-auto-columns: 24%; gap: 7px }
+  .controls { font-size: 13px; gap: 2px }
+  .eyebrow { font-size: 11px }
+  #shots { padding-top: 12px }
+  .section-header { margin-bottom: 8px }
+  article { padding: 22px 0 35px }
+  .downloads a { gap: 10px; font-size: 15px }
+  .downloads small { font-size: 11px }
+}
+@media(prefers-reduced-motion: reduce) {
+  * { transition: none !important }
+}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061820">
+  <meta name="description" content="A robot with one charge left. A jellyfish that answers. Watch the 42-second open film, compare storyboards and download any of the 13 editable Blender shots.">
+  <meta property="og:title" content="Two Short, One Long">
+  <meta property="og:description" content="An open animated short. Watch all 42 seconds, then open the shot in Blender.">
+  <meta property="og:type" content="video.movie">
+  <meta property="og:url" content="https://cortezmatheus.github.io/dois-curtos-e-um-longo/">
+  <meta property="og:image" content="https://cortezmatheus.github.io/dois-curtos-e-um-longo/stills/05-wide.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./signal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./screen.css">
+  <link rel="preload" href="./stills/cover.jpg" as="image">
+  <title>Two Short, One Long · Dois Curtos e Um Longo</title>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="signal" viewBox="0 0 54 10"><circle cx="5" cy="5" r="4.5"/><circle cx="20" cy="5" r="4.5"/><rect x="30" y=".5" width="24" height="9" rx="4.5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M4 4h12v12"/></symbol>
+    <symbol id="save" viewBox="0 0 20 20"><path d="M10 2v12m-5-5 5 5 5-5M3 14v4h14v-4"/></symbol>
+    <symbol id="back" viewBox="0 0 20 20"><path d="M4 4v12M16 4 7 10l9 6z"/></symbol>
+    <symbol id="next" viewBox="0 0 20 20"><path d="M16 4v12M4 4l9 6-9 6z"/></symbol>
+  </svg>
+  <header>
+    <a class="brand" href="#screen"><svg><use href="#signal"/></svg><span>Dois Curtos e Um Longo</span></a>
+    <nav aria-label="Navigation">
+      <a href="#shots" data-key="shots">Shots</a>
+      <a href="#files" data-key="files">Downloads</a>
+      <a class="code" href="https://github.com/cortezmatheus/dois-curtos-e-um-longo">GitHub <svg class="icon"><use href="#arrow"/></svg></a>
+      <button id="lang" type="button" lang="pt-BR" aria-label="Ler em português">PT</button>
+    </nav>
+  </header>
+  <main>
+    <div id="screen" class="screen">
+      <video preload="metadata" poster="stills/cover.jpg" src="media/film.mp4" controls playsinline aria-label="Two Short, One Long">
+        <track kind="captions" src="media/en.vtt" srclang="en" label="English">
+        <track kind="captions" src="media/pt.vtt" srclang="pt" label="Português">
+      </video>
+      <div id="poster" hidden>
+        <div>
+          <div class="eyebrow" data-key="film">An open animated short</div>
+          <h1><span data-key="first">Two Short,</span> <em data-key="last">One Long</em></h1>
+        </div>
+        <button id="play" class="watch" type="button">
+          <svg width="17" height="20" viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M2 1v18l14-9z"/></svg>
+          <span data-key="watch">Play film</span> <span class="duration">0:42</span>
+        </button>
+      </div>
+    </div>
+    <div class="byline">
+      <div><span data-key="by">A film by</span> <a href="https://github.com/cortezmatheus">@cortezmatheus</a> <span class="muted">·</span> <span data-key="with">made with Codex &amp; Blender</span></div>
+      <a class="gold" href="https://github.com/cortezmatheus/dois-curtos-e-um-longo/releases/download/v1.0.0/two-short-one-long-1080p.mp4"><span data-key="hd">Download 1080p</span> <svg class="icon"><use href="#save"/></svg></a>
+    </div>
+    <noscript>Two Short, One Long · 42 s · <a href="https://github.com/cortezmatheus/dois-curtos-e-um-longo/releases/tag/v1.0.0">All 13 Blender files</a></noscript>
+    <section id="shots" aria-labelledby="shot-title">
+      <div class="section-header">
+        <div class="eyebrow"><span data-key="shot">Shot</span> <b id="index">01</b> <span class="sep">/</span> 13</div>
+        <div class="controls">
+          <button type="button" id="prev" aria-label="Previous frame"><svg class="icon"><use href="#back"/></svg></button>
+          <output id="time" aria-live="off">00:00:00</output>
+          <button type="button" id="next-frame" aria-label="Next frame"><svg class="icon"><use href="#next"/></svg></button>
+        </div>
+      </div>
+      <div class="rail" id="rail" role="group" aria-label="Shot selector"></div>
+      <article>
+        <div class="story">
+          <h2 id="shot-title">The patrol</h2>
+          <p id="note"></p>
+          <div class="meta" id="stats"></div>
+          <div class="actions">
+            <a id="blend" class="button" href="https://github.com/cortezmatheus/dois-curtos-e-um-longo/releases/tag/v1.0.0"><svg class="icon"><use href="#save"/></svg> <span id="get">.blend</span></a>
+            <a id="source" class="source" href="https://github.com/cortezmatheus/dois-curtos-e-um-longo"><span data-key="source">Shot code</span> <svg class="icon"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="compare">
+          <div id="split">
+            <img src="stills/01-wide.jpg" alt="" id="final" loading="lazy">
+            <img src="boards/01.jpg" alt="" id="board" loading="lazy">
+            <div id="line"><span aria-hidden="true">‹  ›</span></div>
+            <input type="range" min="0" max="100" value="40" aria-label="Reveal storyboard" id="ratio">
+          </div>
+          <div class="labels"><span data-key="board">Storyboard</span><span data-key="drag">Drag to compare</span><span>Cycles</span></div>
+        </div>
+      </article>
+    </section>
+    <section id="files" aria-labelledby="archive">
+      <div>
+        <svg class="small-signal" aria-hidden="true"><use href="#signal"/></svg>
+        <h2 id="archive" data-key="archive">Inside the film</h2>
+        <p data-key="intro">Bento has one charge left. A small jellyfish answers his call. Their three notes run through the lights, the animation and the score.</p>
+        <a href="https://github.com/cortezmatheus/dois-curtos-e-um-longo" class="gold"><span data-key="rebuild">Rebuild it in Python</span> <svg class="icon"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="downloads">
+        <a href="https://github.com/cortezmatheus/dois-curtos-e-um-longo/releases/tag/v1.0.0"><span data-key="all">All 13 editable shots</span><small>BLEND</small><svg class="icon"><use href="#arrow"/></svg></a>
+        <a href="https://github.com/cortezmatheus/dois-curtos-e-um-longo/releases/download/v1.0.0/edit.zip"><span data-key="edit">Timeline &amp; clips</span><small>183 MB</small><svg class="icon"><use href="#save"/></svg></a>
+        <a href="https://github.com/cortezmatheus/dois-curtos-e-um-longo/releases/download/v1.0.0/storyboard.zip"><span data-key="book">Storyboard &amp; animatic</span><small>246 MB</small><svg class="icon"><use href="#save"/></svg></a>
+        <a href="https://github.com/cortezmatheus/dois-curtos-e-um-longo/releases/download/v1.0.0/soundtrack.wav"><span data-key="sound">Music &amp; Foley</span><small>8 MB</small><svg class="icon"><use href="#save"/></svg></a>
+        <a href="https://github.com/cortezmatheus/dois-curtos-e-um-longo/releases/download/v1.0.0/frames.zip"><span data-key="stills">16-bit stills</span><small>110 MB</small><svg class="icon"><use href="#save"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>Dois Curtos e Um Longo <span class="sep">/</span> 2026</span>
+    <div><a href="https://creativecommons.org/licenses/by/4.0/" data-key="art">Art · CC BY 4.0</a> <a href="https://github.com/cortezmatheus/dois-curtos-e-um-longo/blob/main/LICENSE" data-key="lic">Code · GPL 3.0</a></div>
+  </footer>
+  <script src="shots.js"></script>
+  <script src="screen.js"></script>
+</body>
+</html>
